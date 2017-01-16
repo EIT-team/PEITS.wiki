@@ -63,3 +63,11 @@ As before, replace _/home/username/PEITS_root_ with the PEITS path.
 **9.** Run install script. Located in PEITS_root/PEITS/
 
     sh INSTALL
+
+The most likely cause of failure at this step is errors in the _config.opts_ file, double check PETSCPATH and ZOLTANPATH if this step fails.
+
+**10.** Running PEITS. If installation has been completed successfully, the solver can be called from the _PEITS_root/PEITS/src_ folder:
+
+    cd /home/tom/PEITS_root/PEITS/src (change path as appropriate)
+    mpirun -np 2 ./dune_peits
+
