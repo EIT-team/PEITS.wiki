@@ -35,6 +35,7 @@ This will create a _petsc_ subfolder in the PEITS_root directory.
     wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.8.tar.gz
     tar xf zoltan_distrib_v3.8.tar.gz
 
+There may be some warning messages '_Ignoring unknown extended header keyword_', these can be ignored.
 The Zoltan library can also be downloaded through http://www.cs.sandia.gov/~web1400/1400_download.html.
 
 **6.** Configure and build the Zoltan library, must be run in a build subdirectory:
@@ -46,11 +47,20 @@ The Zoltan library can also be downloaded through http://www.cs.sandia.gov/~web1
 ../configure --prefix=<b>/home/username/PEITS_root/Zoltan_v3.8/BUILD_DIR</b> --with-parmetis --with-parmetis-incdir="<b>/home/username/PEITS_root/petscBUILD/include</b>" --with-parmetis-libdir="<b>/home/username/PEITS_root/petscBUILD/lib"<b>
 </pre>
 
-As before, replace _/home/username/PEITS_root_ with the PEITS path.
-
     make everything
     make install
+As before, replace _/home/username/PEITS_root_ with the PEITS path.
 
-**8.** Download Parallel EIT Solver (PEITS) code
 
+
+**7.** Download Parallel EIT Solver (PEITS) code into PEITS_root folder:
+
+    cd ../..
     git clone https://github.com/EIT-team/PEITS
+
+**8.** Edit the _PEITS/config.opts_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located.
+
+**9.** Install!
+
+    cd PEITS
+    sh INSTALL
