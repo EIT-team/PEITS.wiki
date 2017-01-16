@@ -58,7 +58,7 @@ As before, replace _/home/username/PEITS_root_ with the PEITS path.
     cd ../..
     git clone https://github.com/EIT-team/PEITS
 
-**8.** Edit the _PEITS/config.opts_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located.
+**8.** Edit the _PEITS/config.opts_example_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located, save the edited file as _config.opts_.
 
 **9.** Run install script. Located in PEITS_root/PEITS/
 
