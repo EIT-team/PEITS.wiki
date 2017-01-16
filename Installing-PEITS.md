@@ -33,7 +33,7 @@ This will create a _petsc_ subfolder in the PEITS_root directory.
 
     cd ..
     wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.8.tar.gz
-    sudo tar xf zoltan_distrib_v3.8.tar.gz
+    tar xf zoltan_distrib_v3.8.tar.gz
 
 The Zoltan library can also be downloaded through http://www.cs.sandia.gov/~web1400/1400_download.html.
 
