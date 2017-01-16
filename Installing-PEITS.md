@@ -66,8 +66,20 @@ As before, replace _/home/username/PEITS_root_ with the PEITS path.
 
 The most likely cause of failure at this step is errors in the _config.opts_ file, double check PETSCPATH and ZOLTANPATH if this step fails.
 
-**10.** Running PEITS. If installation has been completed successfully, the solver can be called from the _PEITS_root/PEITS/src_ folder:
+**10.** Test installation.
+
+A simple regression test is includes in the PEITS/tests folder. This will check that the default configuration is producing the expected output (using md5 hash).
+
+    cd /home/tom/PEITS_root/PEITS/tests (change path as appropriate)
+    sh intial_test.sh
+
+If the test is successful, _Hashes match - test OK_ will be displayed, meaning the installation process_should_ have been carried out correctly.
+
+**11.** Running PEITS. If installation has been completed successfully, the solver can be called from the _PEITS_root/PEITS/src_ folder:
 
     cd /home/tom/PEITS_root/PEITS/src (change path as appropriate)
     mpirun -np 2 ./dune_peits
 
+where -np specifies the number of parallel processors the solver should be run on.
+
+If the solver needs an unreasonably long time for the assembly of the system matrix, then the pre-allocation of memory in PETSc needs to be adjusted. In _file PEITS_root/PEITS/dune-fem-1.4.0/dune/fem/misc/petsc/petsccommon.hh_ the number of allocated non-zeros can be changed in the command MatMPIAIJSetPreallocation(mat,100,PETSC_NULL,40,PETSC_NULL). A safe way of adjusting this is to use very high numbers (e.g. 1000 and 150) and then running the solver with the option -info, which outputs the precise number of non-zeros required on the used mesh. Also, on some meshes ML preconditioning fails on some numbers of parallel processes. If this happens, either the number of processes can be changed or hypre preconditioning can be used.
