@@ -60,7 +60,6 @@ As before, replace _/home/username/PEITS_root_ with the PEITS path.
 
 **8.** Edit the _PEITS/config.opts_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located.
 
-**9.** Install!
+**9.** Run install script. Located in PEITS_root/PEITS/
 
-    cd PEITS
     sh INSTALL
