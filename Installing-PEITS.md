@@ -68,12 +68,12 @@ The most likely cause of failure at this step is errors in the _config.opts_ fil
 
 **10.** Test installation.
 
-A simple regression test is includes in the PEITS/tests folder. This will check that the default configuration is producing the expected output (using md5 hash).
+A simple regression test is includes in the PEITS/tests folder. This will check that the default configuration is producing the expected output (by comparing file sizes).
 
     cd /home/tom/PEITS_root/PEITS/tests (change path as appropriate)
     sh intial_test.sh
 
-If the test is successful, _Hashes match - test OK_ will be displayed, meaning the installation process_should_ have been carried out correctly.
+If the test is successful, _file sizes match - test OK_ will be displayed, meaning the installation process_should_ have been carried out correctly.
 
 **11.** Running PEITS. If installation has been completed successfully, the solver can be called from the _PEITS_root/PEITS/src_ folder:
 
