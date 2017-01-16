@@ -1,15 +1,56 @@
-#1.1 Downloading and installing the required modules (LINUX/UNIX only)
+# Downloading and installing the required modules (Command line installation - LINUX/UNIX only)
 
-Create a new folder — e.g. Peits (Parallel EIT Solver) where the modules will
-be installed. First, the external libraries should be installed. PETSc can be downloaded with
-Git:
 
-`git clone -b maint https://bitbucket.org/petsc/petsc petsc`
+**1.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
+be installed.
 
-This will create a _petsc_ subfolder. The PETSc libary needs to be configured with the following commands:
+    mkdir PEITS_root
+    cd PEITS_root
 
-`cd petsc`
+**2.** Download the PETSc library:
 
-    ./configure --prefix=/home/username/PEITS/petscBUILD --with-x=0 --with-debugging=0 -CFLAGS="-O3 -DNDEBUG -ffast-math" --with-parmetis=1 --download-parmetis=yes --with-hypre=1 --download-hypre=yes --with-superlu_dist=1 --download-superlu_dist=yes --with-mumps=1 --download-mumps=yes --with-ml=1 --download-ml=yes --with-metis=1 --download-metis=yes --download-scalapack=yes --download-blacs=yes
+    git clone -b maint https://bitbucket.org/petsc/petsc petsc
 
-**Important** Change the _--prefix=/home/username/PEITS/petscBUILD_ portion of the configure command to reflect the actual location of the PEITS installation. e.g. _--prefix=/home/tom/PEITS/petscBUILD_
+This will create a _petsc_ subfolder in the PEITS_root directory.
+
+**3.** The PETSc libary needs to be configured, from within the _pestc_ folder. Installation has been tested using a previous version of PETSc (commit 8695de0), newer versions cause an error during configuration:
+
+    cd petsc
+    git checkout 8695de0
+
+<pre>
+./configure <b>--prefix=/home/username/PEITS_root/petscBUILD</b/> --with-x=0 --with-debugging=0 -CFLAGS="-O3 -DNDEBUG -ffast-math" --with-parmetis=1 --download-parmetis=yes --with-hypre=1 --download-hypre=yes --with-superlu_dist=1 --download-superlu_dist=yes --with-mumps=1 --download-mumps=yes --with-ml=1 --download-ml=yes --with-metis=1 --download-metis=yes --download-scalapack=yes --download-blacs=yes
+</pre>
+
+**Important** Change the _--prefix=/home/username/PEITS_root/petscBUILD_ option to reflect the actual location of the PEITS installation. e.g. _--prefix=/home/tom/PEITS_root/petscBUILD_. The petscBUILD folder will be created during the configuration process.
+
+**4.** Build the PETSc source code.
+
+    make all test
+    make install
+
+**5.** Download Zoltan library (v3.8 required) and extract to the PEITS_root folder.
+
+    cd ..
+    wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.8.tar.gz
+    sudo tar xf zoltan_distrib_v3.8.tar.gz
+
+The Zoltan library can also be downloaded through http://www.cs.sandia.gov/~web1400/1400_download.html.
+
+**6.** Configure and build the Zoltan library, must be run in a build subdirectory:
+
+    mkdir Zoltan_v3.8/BUILD_DIR
+    cd Zoltan_v3.8/BUILD_DIR
+
+<pre>
+../configure --prefix=<b>/home/username/PEITS_root/Zoltan_v3.8/BUILD_DIR</b> --with-parmetis --with-parmetis-incdir="<b>/home/username/PEITS_root/petscBUILD/include</b>" --with-parmetis-libdir="<b>/home/username/PEITS_root/petscBUILD/lib"<b>
+</pre>
+
+As before, replace _/home/username/PEITS_root_ with the PEITS path.
+
+    make everything
+    make install
+
+**8.** Download Parallel EIT Solver (PEITS) code
+
+    git clone https://github.com/EIT-team/PEITS
