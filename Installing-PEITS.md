@@ -1,19 +1,23 @@
 # Downloading and installing the required modules (Command line installation - LINUX/UNIX only)
 
+**1.** Install required libraries.
 
-**1.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
+    apt-get update
+    apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
+
+**2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
 
     mkdir PEITS_root
     cd PEITS_root
 
-**2.** Download the PETSc library:
+**3.** Download the PETSc library:
 
     git clone -b maint https://bitbucket.org/petsc/petsc petsc
 
 This will create a _petsc_ subfolder in the PEITS_root directory.
 
-**3.** The PETSc libary needs to be configured, from within the _pestc_ folder. Installation has been tested using a previous version of PETSc (commit 8695de0), newer versions cause an error during configuration:
+**4.** The PETSc libary needs to be configured, from within the _pestc_ folder. Installation has been tested using a previous version of PETSc (commit 8695de0), newer versions cause an error during configuration:
 
     cd petsc
     git checkout 8695de0
@@ -24,12 +28,12 @@ This will create a _petsc_ subfolder in the PEITS_root directory.
 
 **Important** Change the _--prefix=/home/username/PEITS_root/petscBUILD_ option to reflect the actual location of the PEITS installation. e.g. _--prefix=/home/tom/PEITS_root/petscBUILD_. The petscBUILD folder will be created during the configuration process.
 
-**4.** Build the PETSc source code.
+**5.** Build the PETSc source code.
 
     make all test
     make install
 
-**5.** Download Zoltan library (v3.8 required) and extract to the PEITS_root folder.
+**6.** Download Zoltan library (v3.8 required) and extract to the PEITS_root folder.
 
     cd ..
     wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.8.tar.gz
@@ -38,7 +42,7 @@ This will create a _petsc_ subfolder in the PEITS_root directory.
 There may be some warning messages '_Ignoring unknown extended header keyword_', these can be ignored.
 The Zoltan library can also be downloaded through http://www.cs.sandia.gov/~web1400/1400_download.html.
 
-**6.** Configure and build the Zoltan library, must be run in a build subdirectory:
+**7.** Configure and build the Zoltan library, must be run in a build subdirectory:
 
     mkdir Zoltan_v3.8/BUILD_DIR
     cd Zoltan_v3.8/BUILD_DIR
@@ -53,20 +57,20 @@ As before, replace _/home/username/PEITS_root_ with the PEITS path.
 
 
 
-**7.** Download Parallel EIT Solver (PEITS) code into PEITS_root folder:
+**8.** Download Parallel EIT Solver (PEITS) code into PEITS_root folder:
 
     cd ../..
     git clone https://github.com/EIT-team/PEITS
 
-**8.** Edit the _PEITS/config.opts_example_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located, save the edited file as _config.opts_.
+**9.** Edit the _PEITS/config.opts_example_ file and change PETSCPATH and ZOLTANPATH to the appropriate directories by replacing _/home/username/PEITS_root/_ with the directory where PEITS_root is located, save the edited file as _config.opts_.
 
-**9.** Run install script. Located in PEITS_root/PEITS/
+**10.** Run install script. Located in PEITS_root/PEITS/
 
     sh INSTALL
 
 The most likely cause of failure at this step is errors in the _config.opts_ file, double check PETSCPATH and ZOLTANPATH if this step fails.
 
-**10.** Test installation.
+**11.** Test installation.
 
 A simple regression test is includes in the PEITS/tests folder. This will check that the default configuration is producing the expected output (by comparing file sizes).
 
