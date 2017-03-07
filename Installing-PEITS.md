@@ -2,8 +2,8 @@
 
 **1.** Install required libraries.
 
-    apt-get update
-    apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
+    sudo apt-get update
+    sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
 
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
