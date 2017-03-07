@@ -75,7 +75,7 @@ The most likely cause of failure at this step is errors in the _config.opts_ fil
 A simple regression test is includes in the PEITS/tests folder. This will check that the default configuration is producing the expected output (by comparing file sizes).
 
     cd /home/tom/PEITS_root/PEITS/tests (change path as appropriate)
-    sh intial_test.sh
+    sh initial_test.sh
 
 If the test is successful, _file sizes match - test OK_ will be displayed, meaning the installation process _should_ have been carried out correctly.
 
