@@ -1,4 +1,4 @@
-# Downloading and installing the required modules (Command line installation - LINUX/UNIX only)
+# Downloading and installing the required modules (Command line installation for Ubuntu)
 
 **1.** Install required libraries.
 
