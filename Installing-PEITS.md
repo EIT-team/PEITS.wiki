@@ -10,7 +10,13 @@ CMake, git, auotomake and m4 packages are also needed for installation. If not a
     sudo apt-get install git cmake automake m4
 
 Ubuntu 14.04 - Install mpicxx
+
     sudo apt-get install libcr-dev mpich2 mpich2-doc
+
+install libtool
+
+    sudo apt-get install libtool
+
 
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
