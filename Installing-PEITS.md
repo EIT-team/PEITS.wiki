@@ -7,7 +7,7 @@
 
 CMake, git, auotomake and m4 packages are also needed for installation. If not already installed:
 
-    sudo apt-get install git cmake m4
+    sudo apt-get install git cmake automake m4
 
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
