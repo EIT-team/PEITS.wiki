@@ -5,7 +5,7 @@
     sudo apt-get update
     sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
 
-CMake, git and m4 packages are also needed for installation. If not already installed:
+CMake, git, auotomake and m4 packages are also needed for installation. If not already installed:
 
     sudo apt-get install git cmake m4
 
