@@ -5,6 +5,10 @@
     sudo apt-get update
     sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
 
+CMake and git are also needed for installation. If not already installed
+
+    sudo apt-get install git cmake
+
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
 
