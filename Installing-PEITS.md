@@ -82,8 +82,8 @@ If the test is successful, _file sizes match - test OK_ will be displayed, meani
 
 If there is an error regarding loading libparmetis.so:
 <pre>
-    LD_LIBRARY_PATH=<b>/home/username/PEITS_root/</b/>petscBUILD/lib/
-    export LD_LIBRARY_PATH
+LD_LIBRARY_PATH=<b>/home/username/PEITS_root/</b/>petscBUILD/lib/
+export LD_LIBRARY_PATH
 </pre>
 As previously, replace /home/username/PEITS_root/ with the appropriate location.
 
