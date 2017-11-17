@@ -1,22 +1,10 @@
-# Downloading and installing the required modules (Command line installation for Ubuntu)
+# Downloading and installing the required modules (Tested on Ubuntu 14.x)
 
 **1.** Install required libraries.
 
     sudo apt-get update
-    sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev
-
-CMake, git, auotomake and m4 packages are also needed for installation. If not already installed:
-
-    sudo apt-get install git cmake automake m4
-
-Ubuntu 14.04 - Install mpicxx
-
-    sudo apt-get install libcr-dev mpich2 mpich2-doc
-
-install libtool
-
-    sudo apt-get install libtool
-
+    sudo apt-get install git gcc build-essential clang make autotools-dev autoconf automake libtool cmake scons
+    sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev libopenmpi-dev
 
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
 be installed.
@@ -91,6 +79,13 @@ A simple regression test is includes in the PEITS/tests folder. This will check 
     sh initial_test.sh
 
 If the test is successful, _file sizes match - test OK_ will be displayed, meaning the installation process _should_ have been carried out correctly.
+
+If there is an error regarding loading libparmetis.so:
+
+    LD_LIBRARY_PATH=<b>/home/username/PEITS_root/</b>petscBUILD/lib/
+    export LD_LIBRARY_PATH
+
+As previously, replace /home/username/PEITS_root/ with the appropriate location.
 
 **11.** Running PEITS. If installation has been completed successfully, the solver can be called from the _PEITS_root/PEITS/src_ folder:
 
