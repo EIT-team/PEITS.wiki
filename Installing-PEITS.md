@@ -80,9 +80,9 @@ A simple regression test is includes in the PEITS/tests folder. This will check 
 
 If the test is successful, _file sizes match - test OK_ will be displayed, meaning the installation process _should_ have been carried out correctly.
 
-If there is an error regarding loading libparmetis.so:
+If there is an error regarding loading libparmetis.so then we need to add the petsc library directory to the environmental path:
 <pre>
-LD_LIBRARY_PATH=<b>/home/username/PEITS_root/</b/>petscBUILD/lib/
+LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<b>/home/username/PEITS_root/</b/>petscBUILD/lib/
 export LD_LIBRARY_PATH
 </pre>
 As previously, replace /home/username/PEITS_root/ with the appropriate location.
