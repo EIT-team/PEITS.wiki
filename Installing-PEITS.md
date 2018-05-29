@@ -18,7 +18,7 @@ be installed.
 
 This will create a _petsc_ subfolder in the PEITS_root directory.
 
-**4.** The PETSc libary needs to be configured, from within the _pestc_ folder. Installation has been tested using a previous version of PETSc (commit 8695de0), newer versions cause an error during configuration:
+**4.** The PETSc libary needs to be configured, from within the _pestc_ folder. Installation has been tested using a previous version of PETSc (commit 8695de0 - the nearest release is v3.6.3), newer versions cause an error during configuration:
 
     cd petsc
     git checkout 8695de0
