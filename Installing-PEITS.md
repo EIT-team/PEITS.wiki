@@ -3,7 +3,7 @@
 **1.** Install required libraries.
 
     sudo apt-get update
-    sudo apt-get install git gcc build-essential clang make autotools-dev autoconf automake libtool cmake scons
+    sudo apt-get install git gcc build-essential clang make autotools-dev autoconf automake libtool cmake scons pkg-config
     sudo apt-get install libblas-dev liblapack-dev gfortran libboost-dev mpi-default-bin mpi-default-dev libgmp-dev libopenmpi-dev
 
 **2.** Create a new folder — e.g. PEITS_root (Parallel EIT Solver) where the modules will
