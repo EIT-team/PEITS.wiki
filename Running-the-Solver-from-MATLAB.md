@@ -3,4 +3,4 @@ To facilitate the use of the solver, two functions are provided that allow Matla
     forward_settings = set_forward_default_values();
     [v,J,output] = run_forward_solver(forward_settings, processes);
 
-The electrode voltages are written to v, J is the Jacobian matrix, output contains the run time output of the solver and processes denes on how many parallel processes the solver should be run.
+The electrode voltages are written to v, J is the Jacobian matrix, output contains the run time output of the solver and processes depends on how many parallel processes the solver should be run.
