@@ -1,5 +1,7 @@
 # Downloading and installing the required modules (Tested on Ubuntu 14.x)
 
+For **Ubuntu 16.x**, the guide is the same, except use Zoltan 3.83 and use the PEITS branch `upgrade_zoltan`
+
 **1.** Install required libraries.
 
     sudo apt-get update
